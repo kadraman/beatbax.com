@@ -7,11 +7,11 @@ title: Pattern Grid
 
 The **Pattern Grid** is a timeline of the resolved song: one row per chip channel, with pattern blocks laid out in time and a playhead that follows playback.
 
-It is the main surface for **section focus** (hearing one arrangement section across every channel), **Pos-ruler seek and loop** on the full song, and (on Desktop) **zoom / scroll** so long arrangements stay readable.
+It is the main surface for **section focus** (hearing one arrangement section across every channel), **Pos-ruler seek and loop** on the full song, and (on Desktop) **zoom / scroll** so long arrangements stay readable. On Desktop it also hosts **arrangement grips** for classic `seq` / `channel` lists and opens the [Pattern Tracker](/docs/tools/pattern-tracker) for step edits.
 
-> On [BeatBax Desktop](/docs/tools/desktop), Pattern Grid is marked **Experimental** in [Settings](/docs/tools/settings) and disabled by default.
+> On [BeatBax Desktop](/docs/tools/desktop), Pattern Grid is marked **Experimental** in [Settings](/docs/tools/settings) and disabled by default. Enabling it also unlocks the Pattern Tracker and arrangement grips.
 
-> The [web-lite client](/docs/tools/web-client) includes a **cutdown** Pattern Grid (timeline + section focus). Desktop-only extras such as zoom controls are not available there yet.
+> The [web-lite client](/docs/tools/web-client) includes a **cutdown** Pattern Grid (timeline + section focus). Desktop-only extras such as zoom controls, arrangement grips, and the Pattern Tracker are not available there.
 
 ## Enabling the grid
 
@@ -41,8 +41,9 @@ Use the grid to:
 - Mute or solo a channel from the row (same state as the [Channel Mixer](/docs/tools/channel-mixer))
 - Spot channels that run shorter or longer than the others
 - **Focus and play** one section across all channels (see below)
+- On Desktop, **select a block** and reorder, duplicate, clone, or delete it in its classic sequence — or open it in the [Pattern Tracker](/docs/tools/pattern-tracker) to edit steps
 
-The grid is an overview of the compiled song, not a tracker piano-roll editor. Change notes and structure in the `.bax` source; **Apply** or **Live** updates the blocks.
+The grid remains the **arrangement timeline**. Step-level note edits happen in the Pattern Tracker. Classic arrangement edits from the selected-block bar rewrite `seq` / `channel` lists in the `.bax` source as undoable changes; Monaco typing and **Apply** / **Live** still refresh the blocks after a parse.
 
 ## Section lane and section focus
 
@@ -84,9 +85,43 @@ After **Apply** or **Live** re-parses the song, an active section focus **rebind
 
 ### Pattern blocks in channel rows
 
-Click a **pattern block** in a channel row to jump the editor cursor to that `pat` definition.
+| Action | What it does |
+| --- | --- |
+| **Click** a pattern block | Select that occurrence and jump the editor cursor to its `pat` definition |
+| **Click** a different occurrence of the same pattern | Move selection to that occurrence |
+| **Click** the selected block again | Clear selection |
+| **Double-click** a block, or click **Edit** in the selected-block bar | Open that occurrence in the [Pattern Tracker](/docs/tools/pattern-tracker) |
+
+While a pattern is open in the Tracker, matching blocks on the grid show a tether outline (even if block selection is cleared). A selected or tracker-open block stays full opacity.
 
 Pattern blocks do **not** enter section focus on Desktop — use the section lane, **F6**, or the command palette (below).
+
+## Arrangement grips
+
+On Desktop, selecting a pattern block shows a **selected-block bar** for classic `seq` definitions and top-level `channel … seq|pat …` lists. Composition lanes (`cat(...)`, `alias`, `section`, `form`, `channel auto`) stay read-only here — the bar explains why and offers **Go to text** (or **Text**) to reveal the statement in Monaco. Underlying flat `pat` definitions can still be edited in the Pattern Tracker when they have no declaration modifiers.
+
+| Control | Behaviour |
+| --- | --- |
+| **Edit** | Open the selected occurrence in the [Pattern Tracker](/docs/tools/pattern-tracker) |
+| **◀** / **▶** | Move the block earlier or later in its sequence (keeps item modifiers such as `:oct(-1)` and channel `inst` / `speed` / `lock` clauses) |
+| **Dup** | Insert another **linked** reference to the same `pat` name (does not create a new `pat` definition) |
+| **Clone Unique** | Fork only this occurrence into a new `pat` (for example `melody_pat` → `melody2_pat`), insert the definition with the other `pat` lines, rewrite this slot, and retarget selection / tracker to the new pattern |
+| **Del** | Remove this occurrence from the sequence |
+
+When the same `pat` name appears more than once on a channel lane (for example after **Dup**):
+
+- The first occurrence is badged **Master** (gold edge, full opacity)
+- Later occurrences are badged **Linked** (dashed border and muted hatch; full opacity when selected or open in the tracker)
+- A pattern that appears once has no badge
+- Editing Master or Linked still changes the shared `pat` until you **Clone Unique** (or choose **Make unique** from the Tracker)
+
+When several channels reference the same `seq`, the bar notes which channels change together.
+
+### Compact sequences
+
+Viewing a compact classic `seq` (`pat*4`, `(a b)*2`, spaced repeats such as `name * 3`) never rewrites source. On the **first mutating** arrangement action (**◀**, **▶**, **Dup**, **Del**, **Clone Unique**), BeatBax asks **Expand?** before writing an explicit token list. **Cancel** leaves the text unchanged. Confirming is remembered per statement for the rest of the Desktop session.
+
+(Compact `pat` definitions expand immediately on the first Tracker step edit — see [Pattern Tracker — Flatten-on-edit](/docs/tools/pattern-tracker#flatten-on-edit).)
 
 ## Supported song layouts
 
@@ -169,9 +204,10 @@ Web-lite Pattern Grid zoom is not available yet.
 
 ## Related docs
 
+- [Pattern Tracker](/docs/tools/pattern-tracker) — step editor, Clone Unique / Make unique, Play / Loop / Slice
 - [BeatBax Desktop](/docs/tools/desktop)
 - [BeatBax web-lite client](/docs/tools/web-client)
-- [BeatBax Editor](/docs/tools/editor) — command palette commands
+- [BeatBax Editor](/docs/tools/editor) — command palette commands, CodeLens **Edit** on `pat`
 - [Composition](/docs/language/composition) — `section` / `form` / `channel auto`
 - [Sequences](/docs/language/sequences)
 - [Channels](/docs/language/channels)

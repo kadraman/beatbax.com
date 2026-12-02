@@ -7,7 +7,7 @@ title: BeatBax web-lite client
 
 The **BeatBax web-lite client** is a browser editor and player at [app.beatbax.com](https://app.beatbax.com). Use it to try the language, play examples, and sketch `.bax` songs without installing anything.
 
-It is a **lite** host of the same grammar and playback engine — not the full IDE. There is no song export, no [BeatBax Copilot](/docs/tools/copilot), no [Song Visualizer](/docs/tools/song-visualizer), no [Instrument Editor](/docs/tools/instrument-editor), and no access to files on disk beyond what the browser allows. It does include a cutdown [Pattern Grid](/docs/tools/pattern-grid) (timeline + section focus; no Desktop zoom yet). For the full IDE features, use [BeatBax Desktop](/docs/tools/desktop) (recommended) or the [CLI](/docs/tools/cli). See the [Tools overview](/docs/tools/overview#feature-comparison) for a comparison of all three hosts.
+It is a **lite** host of the same grammar and playback engine — not the full IDE. There is no song export, no [BeatBax Copilot](/docs/tools/copilot), no [Song Visualizer](/docs/tools/song-visualizer), no [Instrument Editor](/docs/tools/instrument-editor), no [Pattern Tracker](/docs/tools/pattern-tracker) or arrangement grips, no [user chip plugin install](/docs/tools/settings#user-chip-plugins), and no access to files on disk beyond what the browser allows. It does include a cutdown [Pattern Grid](/docs/tools/pattern-grid) (timeline + section focus; no Desktop zoom yet). For the full IDE features, use [BeatBax Desktop](/docs/tools/desktop) (recommended) or the [CLI](/docs/tools/cli). See the [Tools overview](/docs/tools/overview#feature-comparison) for a comparison of all three hosts.
 
 ## What it is for
 
@@ -56,6 +56,7 @@ The web-lite client has no [Settings](/docs/tools/settings) modal, so appearance
 - [BeatBax Editor](/docs/tools/editor)
 - [New Song Wizard](/docs/tools/new-song-wizard)
 - [Pattern Grid](/docs/tools/pattern-grid)
+- [Pattern Tracker](/docs/tools/pattern-tracker) — Desktop-only
 - [BeatBax CLI](/docs/tools/cli)
 - [Quick start](/docs/getting-started/quick-start)
 - [Web app development](/docs/development/web-app)

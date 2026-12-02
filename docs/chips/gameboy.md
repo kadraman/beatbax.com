@@ -126,6 +126,7 @@ Game Boy supports `pitch_env`, `vol_env`, `duty_env`, and `arp_env`, plus option
 
 - Authoring and demos: [Instrument macros](/docs/language/instrument-macros)
 - How they lower into hUGETracker instrument subpatterns: [UGE export](/docs/exports/uge#instrument-subpatterns)
+- In the Desktop [Instrument Editor](/docs/tools/instrument-editor#game-boy-subpattern), the **Subpattern** section edits structured rows and supports **Create** / **Attach** / **Detach**; macros stay locked while `subpat=` is set
 
 ## Export
 

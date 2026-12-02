@@ -69,6 +69,18 @@ npm config set allow-scripts=speaker --location=user
 
 Only do that if you are comfortable letting `speaker`’s known install script run (normal for this package).
 
+### Desktop: user chip plugin install fails or chip is missing
+
+Under **Settings → Plugins → User plugins**, install a packed `.zip` or `.tgz` (built package), not a source checkout. After a successful install the app reloads.
+
+- **Wrong archive** — pack with `npm pack` / `npm run pack:desktop` so `package.json` and `dist/` are inside the archive.
+- **Name rejected** — the package name must match `@beatbax/plugin-chip-*` or `beatbax-plugin-chip-*`.
+- **Engine peer mismatch** — `peerDependencies["@beatbax/engine"]` must accept the Desktop host engine version.
+- **Chip name collision** — the plugin’s chip `name` / aliases must not collide with built-in or already-installed chips (reinstalling the **same** package name replaces it).
+- Desktop and CLI installs are separate — installing in Desktop does not register the chip for the CLI.
+
+See [User chip plugins](/docs/tools/settings#user-chip-plugins).
+
 ### Desktop: NES DMC sample is silent
 
 If a `type=dmc` instrument makes no sound, open the **Output** panel after pressing Play. A sample that could not be loaded is reported there as a `[playback]` warning starting with `NES DMC: failed to load sample '<reference>':`, followed by the reason.

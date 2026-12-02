@@ -61,6 +61,7 @@ const sidebars: SidebarsConfig = {
             'tools/instrument-editor',
             'tools/song-visualizer',
             'tools/pattern-grid',
+            'tools/pattern-tracker',
             'tools/midi-step-entry',
             'tools/new-song-wizard',
             'tools/copilot',

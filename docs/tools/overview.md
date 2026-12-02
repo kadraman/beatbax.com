@@ -31,7 +31,7 @@ A command-line client for scripted, utility and headless workflows. Install with
 | [MIDI file import](/docs/tools/midi-import) | No | No | Yes (`import midi`) |
 | Native file access | Yes (**File → Open** / **Save**, recents, associations) | No (Save downloads a `.bax` file) | Yes (filesystem paths) |
 | [Instrument Imports](/docs/language/imports) | Yes. `local:`, `github:`, `https://` | Yes. `github:` and `https://` only | Yes. `local:`, `github:`, `https://` |
-| [Sound Chip Plugins](/docs/chips/overview) | Yes | Yes (Pre-configured) | Yes |
+| [Sound Chip Plugins](/docs/chips/overview) | Yes (optional toggles + [user install](/docs/tools/settings#user-chip-plugins)) | Yes (pre-configured only) | Yes (`node_modules` discovery) |
 | [Export Plugins](/docs/exports/overview) | Yes | No | Yes |
 | [Song inspection](/docs/tools/cli#inspect) | No | No | Yes (`inspect`) |
 | [Instrument extract](/docs/tools/cli#extract-instruments-from-uge-files) | No | No | Yes (`extract instrument`) |
@@ -40,5 +40,6 @@ A command-line client for scripted, utility and headless workflows. Install with
 | [Channel Mixer](/docs/tools/channel-mixer) | Yes | Yes | N/A |
 | [Instrument Editor](/docs/tools/instrument-editor) | Yes (Experimental) | No | N/A |
 | [Pattern Grid](/docs/tools/pattern-grid) | Yes (Experimental) | Yes (cutdown) | N/A |
+| [Pattern Tracker](/docs/tools/pattern-tracker) | Yes (Experimental, with Pattern Grid) | No | N/A |
 | [Song Visualizer](/docs/tools/song-visualizer) | Yes | No | N/A |
 | [BeatBax Copilot](/docs/tools/copilot) | Yes | No | N/A |

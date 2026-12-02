@@ -23,7 +23,7 @@ npm run desktop:dist     # electron-builder installers
 - Renderer profile: `__CLIENT_PROFILE__ = "desktop-full"`.
 - Shared playback, parsing, editor, and app state: `@beatbax/app-core`.
 - Desktop owns React panels (toolbar, transport, Settings, Copilot, mixer, pattern grid). It does not import `@web-ui` panel modules from `apps/web-ui`.
-- Electron main process: native dialogs, recent files, file associations, packaging, and OS secure storage for Copilot API keys.
+- Electron main process: native dialogs, recent files, file associations, packaging, OS secure storage for Copilot API keys, and **user chip plugin** install (packed `.zip`/`.tgz` under `userData`, privileged plugin scheme, host `@beatbax/engine` bridge). See [User chip plugins](/docs/tools/settings#user-chip-plugins) and [Plugin Development](/docs/development/plugins#installing-into-beatbax-desktop).
 
 ## Releasing
 

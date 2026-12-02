@@ -46,4 +46,5 @@ Background effect choice is stored in app preferences.
 - [Channel Mixer](/docs/tools/channel-mixer)
 - [Instrument Editor](/docs/tools/instrument-editor)
 - [Pattern Grid](/docs/tools/pattern-grid)
+- [Pattern Tracker](/docs/tools/pattern-tracker)
 - [Settings](/docs/tools/settings)

@@ -33,11 +33,11 @@ Choose a built-in preset or enter a custom endpoint:
 
 | Preset | Endpoint | Default model |
 |---|---|---|
-| OpenAI | `https://api.openai.com/v1` | `gpt-5.4-mini` |
+| OpenAI | `https://api.openai.com/v1` | `gpt-5.6-terra` |
 | Ollama (local) | `http://localhost:11434/v1` | `qwen2.5-coder:7b` |
 | LM Studio (local) | `http://localhost:1234/v1` | `local-model` (placeholder; pick the loaded model) |
 
-The **Model** dropdown combines curated options with models fetched live from the provider’s `/models` endpoint, plus **Custom…** for any model ID. Use **Refresh** to reload the list.
+The **Model** dropdown combines curated OpenAI options (including the GPT-5.6 family) with models fetched live from the provider’s `/models` endpoint, plus **Custom…** for any model ID. Use **Refresh** to reload the list. The curated default is labelled **`gpt-5.6-terra (default)`** in Settings; the Copilot footer still shows the raw model id.
 
 Enter an API key when the provider requires one. Ollama and LM Studio run without a key.
 
@@ -50,7 +50,7 @@ Groq is no longer a preset. Its free tier limits each request to 8,000 tokens pe
 | **Ask song excerpt** | Character cap on how much of the **open song** is pasted into **Ask** questions only. Presets from 4K to 32K characters. **Edit mode ignores this** and always sends the full song. |
 | **Model token window** | The model’s max token limit for **Ask and Edit**. This is the denominator for the footer context meter. For Ollama, set it equal to `num_ctx`. |
 
-OpenAI defaults to 128k tokens (200k for `o3`); Ollama and LM Studio default to 16,384, the recommended minimum `num_ctx` for Edit mode.
+OpenAI defaults to 128k tokens (about 1.05M for GPT-5.6 models); Ollama and LM Studio default to 16,384, the recommended minimum `num_ctx` for Edit mode.
 
 To check how well a model or provider handles BeatBax, run the [Copilot test scenarios](https://github.com/kadraman/beatbax/blob/main/docs/qa/copilot-test-scenarios.md) (also linked from **Settings → AI**).
 
@@ -97,6 +97,8 @@ Toggle the mode in the panel header:
 
   Copilot asks the model to change only what you requested. Existing `seq` and `channel` entries are kept in order. A new pattern used in a sequence replaces one occurrence of the pattern it was copied from, so the sequence keeps its length. A copied or varied pattern keeps the original's length, and adding an effect does not change a note's duration. Words such as "each", "every" or "all" apply to every matching place, for example every phrase.
 - **Ask mode** — the assistant answers questions and can include code snippets, but does not modify the editor.
+
+  Pure Q&A (for example “explain this song”) has no apply button. When an Ask reply includes a fenced `bax` snippet, you can use **Apply fix in Edit mode** on that block. When the reply suggests section markers or an arrangement layout fix without a fence, **Fix in Edit mode** may appear. Built-in transforms can also offer **Run command locally** (see [Arrangement layout fixes](#arrangement-layout-fixes)) — that path does not call the model again.
 
 ## Chat sessions
 

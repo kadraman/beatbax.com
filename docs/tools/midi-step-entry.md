@@ -21,7 +21,7 @@ To convert an existing Standard MIDI File (`.mid`) into a `.bax` song, use [Impo
 
 Each MIDI note inserts a BeatBax pitch token at the cursor and advances, so you can build a phrase without typing note names.
 
-When the [Instrument Editor](/docs/tools/instrument-editor) **Instruments** tab is focused, MIDI prefers **audition** of the selected instrument over step entry unless transport **Record** is armed.
+When the [Instrument Editor](/docs/tools/instrument-editor) modal is open, MIDI prefers **audition** of the selected instrument over step entry unless transport **Record** is armed.
 
 ## Scale and lock
 
@@ -32,6 +32,7 @@ If the song declares a [`scale`](/docs/language/metadata-directives#scale-and-ch
 - [BeatBax Desktop](/docs/tools/desktop)
 - [Settings](/docs/tools/settings)
 - [Instrument Editor](/docs/tools/instrument-editor)
+- [Pattern Tracker](/docs/tools/pattern-tracker)
 - [Import MIDI files](/docs/tools/midi-import)
 - [Notes](/docs/language/notes)
 - [Scale and channel locks](/docs/language/metadata-directives#scale-and-channel-locks)

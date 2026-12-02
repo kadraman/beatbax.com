@@ -39,11 +39,27 @@ Useful upstream guides:
 - [SMS plugin README](https://github.com/kadraman/beatbax/blob/main/packages/plugins/chip-sms/README.md)
 - [Spectrum plugin README](https://github.com/kadraman/beatbax/blob/main/packages/plugins/chip-spectrum-128/README.md)
 - [Creating plugins](https://github.com/kadraman/beatbax/blob/main/docs/contributing/creating-plugins.md) — includes Desktop **Instrument Editor** schema fields (`previewMode`, `previewOctave`, optional `bundledSampleMeta`)
+- [Chip plugin starter template](https://github.com/kadraman/beatbax-plugin-chip-template)
 
 Chip `instrumentEditor` schemas may set per-type preview behaviour for Desktop: melodic piano octave, oneshot **Trigger** (noise/DMC), or Game Boy noise `uge_note` strip. Hosts also treat Spectrum/AY `tone_mix=true` as oneshot preview. See [Instrument Editor](/docs/tools/instrument-editor).
+
+## Installing into BeatBax Desktop
+
+[BeatBax Desktop](/docs/tools/desktop) can install a standalone chip package at runtime without rebuilding the app. In **Settings → Plugins → User plugins**, choose **Install** and pick a packed `.zip` or `.tgz` of the built package. The app reloads afterward.
+
+- Pack with `npm pack` (or the template’s `npm run pack:desktop`) so `dist/` and `package.json` are in the archive. Do not install a source-checkout zip.
+- Package names must match `@beatbax/plugin-chip-*` or `beatbax-plugin-chip-*`.
+- Desktop and CLI installs are separate: a Desktop install does not appear in the CLI, and a CLI `node_modules` / `npm link` install does not appear in Desktop.
+- Web-lite does not install user plugins.
+- Installing a package is the same trust decision as `npm install` for the CLI. Install-time shape checks and later plugin execution both run in the sandboxed Desktop renderer (no Node integration) and share the host `@beatbax/engine` instance.
+
+Authors should implement **both** `render()` (CLI / export PCM) and `createPlaybackNodes()` (Desktop live Web Audio) for every voice that must sound correct in Desktop. See [Creating plugins](https://github.com/kadraman/beatbax/blob/main/docs/contributing/creating-plugins.md) and the template README.
+
+Standalone exporter package install in Desktop is not available yet (tracked separately).
 
 ## Related Docs
 
 - [Sound Chip Plugins](/docs/chips/overview)
+- [Settings → User chip plugins](/docs/tools/settings#user-chip-plugins)
 - [Engine development](/docs/development/engine)
 - [CLI development](/docs/development/cli)

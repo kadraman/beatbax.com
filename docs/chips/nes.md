@@ -65,7 +65,7 @@ inst bass_hit   type=dmc  dmc_rate=7   dmc_loop=false  dmc_sample="@nes/bass_saw
 | Reference | Source |
 |-----------|--------|
 | `@nes/<name>` | A sample bundled with BeatBax (Instrument Editor may show designed rate / base note as guidance only) |
-| `local:<path>` | A `.dmc` file on disk. Desktop looks next to the saved song and in its parent folders; the CLI resolves the path from the working directory. Not available in the web client |
+| `local:<path>` | A `.dmc` file on disk. **Browse…** in the [Instrument Editor](/docs/tools/instrument-editor#nes-samples) only accepts files under the saved song directory and writes a relative path (no `..`). Playback and **Check** may also resolve a hand-typed path via the song folder, its parents, or the process working directory; the CLI resolves from the working directory. Not available in the web client |
 | `github:<owner>/<repo>/<path>` | A file in a GitHub repository, read from the `main` branch |
 | `https://…` | Any HTTPS URL. GitHub `blob` / `raw` links are converted to `raw.githubusercontent.com` |
 
@@ -91,6 +91,8 @@ inst remote_kick type=dmc  dmc_rate=15  dmc_loop=false  dmc_sample="github:kadra
 ```
 
 In [BeatBax Desktop](/docs/tools/desktop), remote samples are downloaded only from hosts in the [remote host allowlist](/docs/tools/settings#remote-host-allowlist). `raw.githubusercontent.com` is always allowed, so `github:` references work out of the box. Other hosts must be added under **Settings → Advanced → Remote host allowlist**.
+
+In the [Instrument Editor](/docs/tools/instrument-editor#nes-samples), set the sample scheme to Local and use **Browse…** to pick a `.dmc` inside the saved song’s folder. **Check** loads the current reference and reports the byte length, or why it failed (including allowlist remediation for blocked remote hosts), without playing the whole song.
 
 A sample that cannot be loaded (blocked host, HTTP error, timeout, missing file) does not stop playback; that instrument is silent. Desktop reports it once per play as a `[playback]` warning in the **Output** panel, for example:
 

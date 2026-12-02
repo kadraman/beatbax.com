@@ -9,7 +9,9 @@ The **BeatBax CLI** verifies, plays, exports, inspects, extracts instruments, im
 
 ## Install
 
-The BeatBax CLI is published on the [npm](https://www.npmjs.com/package/@beatbax/cli) Registry. 
+The BeatBax CLI is published on the [npm](https://www.npmjs.com/package/@beatbax/cli) Registry.
+
+> Chip plugins for the CLI come from `node_modules` (`@beatbax/plugin-chip-*` / `beatbax-plugin-chip-*`). That is separate from [Desktop user chip plugin install](/docs/tools/settings#user-chip-plugins). 
 
 > Note: [Node.js 20 or newer](https://nodejs.org/) (LTS recommended) is required. Download an installer for your platform from the Node.js website; npm is included automatically. Confirm with `node -v` and `npm -v` — any npm that ships with Node 20+ is sufficient.
 
